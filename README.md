@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🤖 LYRA – AI Interview Coach
 
 LYRA – AI Interview Coach is a full-stack AI-powered web application that helps students and job seekers prepare for technical interviews through interactive mock interview sessions. The platform generates AI-powered interview questions, evaluates user responses, provides detailed feedback, and generates interview reports.
@@ -203,3 +204,7 @@ This project is developed for educational and portfolio purposes.
 ## ⭐ Support
 
 If you found this project useful, consider giving it a ⭐ on GitHub.
+=======
+# LYRA-AI-interview-coach
+AI-powered interview preparation platform with mock interviews, live voice interaction, and personalized feedback.
+>>>>>>> 0de5c6699c3058a1c6f58add18b3977d47644682
