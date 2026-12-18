@@ -19,7 +19,6 @@ app = Flask(
     static_folder="static"
 )
 
-# Railway reverse proxy configuration
 app.wsgi_app = ProxyFix(
     app.wsgi_app,
     x_for=1,
@@ -27,19 +26,20 @@ app.wsgi_app = ProxyFix(
     x_host=1
 )
 
-# Application security
-app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key")
+secret_key = os.getenv("SECRET_KEY")
+
+if not secret_key:
+    raise RuntimeError("SECRET_KEY is missing")
 
 app.config.update(
+    SECRET_KEY=secret_key,
     SESSION_COOKIE_SECURE=True,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax"
 )
 
-# Initialize Google OAuth
 oauth.init_app(app)
 
-# Register blueprints
 app.register_blueprint(auth_bp)
 app.register_blueprint(admin_bp)
 app.register_blueprint(main_bp)
@@ -51,3 +51,4 @@ app.register_blueprint(mock_interview_bp)
 
 if __name__ == "__main__":
     app.run(debug=False)
+
