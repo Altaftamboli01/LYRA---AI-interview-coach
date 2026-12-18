@@ -261,7 +261,7 @@ def google_login():
 
     try:
 
-        redirect_uri = url_for("auth.google_callback", _external=True)
+        redirect_uri = url_for("auth.google_callback", _external=True,  _scheme="https")
 
         print("GOOGLE REDIRECT URI:", redirect_uri)
 
