@@ -261,9 +261,9 @@ def google_login():
 
     try:
 
-        redirect_uri = url_for("auth.google_callback", _external=True,  _scheme="https")
+        redirect_uri = "https://lyra-ai-interview-coach-production.up.railway.app/api/auth/google/callback"
 
-        print("GOOGLE REDIRECT URI:", redirect_uri)
+print("GOOGLE REDIRECT URI:", redirect_uri)
 
         return google.authorize_redirect(redirect_uri, prompt="select_account")
 
