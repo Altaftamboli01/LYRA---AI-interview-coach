@@ -8,8 +8,15 @@ from backend.pdf_export import pdf_bp
 from backend.report import report_bp
 from backend.interview import interview_bp
 from backend.mock_interview import mock_interview_bp
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
+app.wsgi_app = ProxyFix(
+    app.wsgi_app,
+    x_for=1,
+    x_proto=1,
+    x_host=1
+)
 
 app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key")
 
